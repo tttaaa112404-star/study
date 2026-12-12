@@ -1,5 +1,5 @@
 /**
- * 株式会社NextBridge コーポレートサイト - メインJavaScript
+ * 株式会社SoraGrid コーポレートサイト - メインJavaScript
  * ==========================================================================
  * このファイルでは以下の機能を実装しています：
  * 1. ヘッダースクロール制御（固定ヘッダーへの影追加）
@@ -296,5 +296,27 @@ document.addEventListener('DOMContentLoaded', () => {
     .job-card-detail.is-open { overflow: visible; }
   `;
   document.head.appendChild(accStyle);
+
+  /* ------------------------------------------------------------------
+   * 9. 採用エントリーからの遷移時にお問い合わせ種別・内容を自動入力
+   * ------------------------------------------------------------------ */
+  const params = new URLSearchParams(window.location.search);
+  const roleParam = params.get('role');
+  if (roleParam) {
+    const roleMap = {
+      'backend-engineer': 'バックエンドエンジニア',
+      'frontend-engineer': 'フロントエンドエンジニア',
+      'enterprise-sales': 'エンタープライズ営業',
+      'csm': 'カスタマーサクセスマネージャー'
+    };
+    const typeSelect = document.getElementById('contact-type');
+    const messageField = document.getElementById('contact-message');
+    if (typeSelect) {
+      typeSelect.value = 'career';
+    }
+    if (messageField && !messageField.value.trim() && roleMap[roleParam]) {
+      messageField.value = `【希望ポジション】${roleMap[roleParam]}\nエントリー・カジュアル面談を希望します。`;
+    }
+  }
 
 }); // end DOMContentLoaded
