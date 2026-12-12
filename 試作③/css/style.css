@@ -2371,31 +2371,134 @@ button, input, select, textarea {
 
 @media (max-width: 768px) {
   :root {
-    --header-height: 70px;
+    --header-height: 68px;
   }
 
+  /* スマホ表示：ヘッダー崩れ防止（ロゴ左端・ハンバーガー右端） */
+  .header-container {
+    gap: 12px;
+  }
+
+  .header-cta-group {
+    display: none;
+  }
+
+  #globalNav {
+    position: absolute;
+  }
+
+  .nav-toggle {
+    display: block;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: 1.125rem;
+  }
+
+  .brand-sub {
+    font-size: 0.6rem;
+  }
+
+  /* スマホ表示：全体余白・コンテナ */
   .container {
     padding-left: 20px;
     padding-right: 20px;
   }
 
   .section {
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-top: 56px;
+    padding-bottom: 56px;
   }
 
   .section-header {
     text-align: left;
-    margin-bottom: 40px;
+    margin-bottom: 32px !important;
   }
 
   .section-lead {
     margin: 0;
     max-width: 100%;
+    font-size: 0.9375rem;
+    line-height: 1.8;
   }
 
   .section-title {
-    font-size: 1.625rem;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  /* スマホ表示：全本文・説明文の左揃い・右端文字数揃え・孤立文字防止 */
+  .text-prose,
+  .hero-desc,
+  .section-lead,
+  .page-hero-lead,
+  .service-card-desc,
+  .testimonial-quote,
+  .recruit-hero-content p,
+  .service-detail-lead,
+  .service-story-text,
+  .feature-check-desc,
+  .mv-desc,
+  .member-bio,
+  .job-detail-desc,
+  .step-content p,
+  .footer-brand-desc,
+  .value-card-desc,
+  .feature-box-desc,
+  .benefit-card-desc,
+  .faq-answer,
+  .ceo-message-text,
+  .company-table td,
+  .culture-stat-sub,
+  .recruit-other-desc,
+  .process-note,
+  .article-body,
+  .legal-text,
+  .about-team-sub {
+    text-align: justify !important;
+    text-align-last: left !important;
+    text-justify: inter-ideograph;
+    line-break: strict;
+    text-wrap: pretty;
+    word-break: normal;
+    overflow-wrap: break-word;
+    font-feature-settings: "palt" 0;
+    letter-spacing: 0.01em;
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .sp-text-left {
+    text-align: left !important;
+  }
+
+  .sp-btn-stack {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  .sp-btn-stack .btn,
+  .sp-btn-full {
+    width: 100%;
+  }
+
+  /* 下層ページヘッダー */
+  .page-hero {
+    padding-top: calc(var(--header-height) + 36px);
+    padding-bottom: 40px;
   }
 
   .page-hero-content {
@@ -2403,7 +2506,8 @@ button, input, select, textarea {
   }
 
   .page-hero-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
+    line-height: 1.35;
   }
 
   .page-hero-lead {
@@ -2413,32 +2517,84 @@ button, input, select, textarea {
 
   .breadcrumb {
     justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
+  /* ヒーローセクション（スマホ最適化） */
   .hero {
-    padding-top: calc(var(--header-height) + 40px);
-    padding-bottom: 64px;
+    padding-top: calc(var(--header-height) + 32px);
+    padding-bottom: 56px;
+  }
+
+  .hero-badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    margin-bottom: 18px;
   }
 
   .hero-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
+    line-height: 1.35;
+    margin-bottom: 16px;
   }
 
   .hero-desc {
-    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .hero-tags {
+    gap: 10px 16px;
+    font-size: 0.8125rem;
+  }
+
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-card-main {
+    order: 1;
+  }
+
+  .hero-card-img {
+    height: 220px;
   }
 
   .floating-metric-badge {
+    order: 2;
     position: static;
-    margin-top: 16px;
-    display: inline-flex;
+    margin-top: 0;
+    display: flex;
+    width: 100%;
+    padding: 12px 16px;
+  }
+
+  /* 実績数字 */
+  .metrics-section {
+    padding: 40px 0;
+  }
+
+  .metric-item {
+    padding: 16px 12px;
+  }
+
+  .metric-number {
+    font-size: 2.25rem;
   }
 
   /* SP用ナビゲーション */
-  .nav-toggle {
-    display: block;
-  }
-
   .nav-menu {
     position: fixed;
     top: var(--header-height);
@@ -2448,8 +2604,8 @@ button, input, select, textarea {
     background-color: var(--color-white);
     flex-direction: column;
     align-items: flex-start;
-    padding: 32px 24px;
-    gap: 20px;
+    padding: 28px 24px;
+    gap: 12px;
     box-shadow: var(--shadow-xl);
     transform: translateX(100%);
     transition: transform var(--transition-normal);
@@ -2461,17 +2617,14 @@ button, input, select, textarea {
   }
 
   .nav-link {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     width: 100%;
     padding: 12px 0;
     border-bottom: 1px solid var(--color-border);
   }
 
-  .header-cta-group .btn-header-cta {
-    display: none;
-  }
-
+  /* グリッドを1カラムへ統一 */
   .services-grid,
   .testimonials-grid,
   .leadership-grid,
@@ -2482,31 +2635,131 @@ button, input, select, textarea {
   .benefits-grid,
   .form-row-2col {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-card-body {
+    padding: 22px 20px;
+  }
+
+  .testimonial-card {
+    padding: 24px 20px;
+  }
+
+  /* サービス詳細（スマホ最適化） */
+  .service-detail-title {
+    font-size: 1.375rem;
+    line-height: 1.4;
+  }
+
+  .service-mockup-wrapper img {
+    height: 220px;
+  }
+
+  .service-roi-card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .roi-metric-num {
+    font-size: 1.85rem;
   }
 
   .service-features-panel {
-    padding: 28px 20px;
+    margin-top: 40px;
+    padding: 24px 18px;
+  }
+
+  .service-features-heading {
+    font-size: 1.25rem;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .feature-box {
+    padding: 20px 18px;
+  }
+
+  /* 会社概要（スマホ最適化） */
+  .mv-grid {
+    margin-bottom: 40px;
   }
 
   .mv-card {
-    padding: 28px 20px;
+    padding: 24px 20px;
+  }
+
+  .mv-title {
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  .value-card {
+    padding: 22px 18px;
   }
 
   .office-banner {
-    height: 300px;
+    height: 260px;
+  }
+
+  .office-banner-overlay {
+    padding: 0 20px;
+  }
+
+  .office-banner-inner {
+    text-align: left;
+    width: 100%;
   }
 
   .office-banner-title {
-    font-size: 1.625rem;
+    font-size: 1.375rem;
+    line-height: 1.4;
   }
 
   .office-banner-sub {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
+  }
+
+  .member-photo-box {
+    height: 220px;
+  }
+
+  .member-info {
+    padding: 20px;
+  }
+
+  .about-team-img {
+    height: 240px !important;
+  }
+
+  .about-team-overlay {
+    padding: 20px !important;
+  }
+
+  /* 採用情報（スマホ最適化） */
+  .recruit-hero-box {
+    padding: 28px 20px;
+    gap: 28px;
+  }
+
+  .recruit-hero-content h2 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+
+  .recruit-team-img {
+    height: 240px !important;
+  }
+
+  .culture-stat-card {
+    text-align: left;
+    padding: 20px;
   }
 
   .hiring-process-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 
   .hiring-process-line {
@@ -2516,33 +2769,44 @@ button, input, select, textarea {
   .hiring-step {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     text-align: left;
     background: #fff;
-    padding: 16px;
+    padding: 14px 16px;
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
   }
 
   .hiring-step-circle {
-    width: 44px;
-    height: 44px;
-    font-size: 1rem;
+    width: 40px;
+    height: 40px;
+    font-size: 0.9375rem;
     margin: 0;
     flex-shrink: 0;
   }
 
   .job-card {
-    padding: 24px 20px;
+    padding: 22px 18px;
+  }
+
+  .job-title-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .job-title {
+    font-size: 1.15rem;
+    line-height: 1.4;
   }
 
   .job-details-grid {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 4px;
   }
 
   .job-detail-term {
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 0.8125rem;
   }
 
@@ -2550,19 +2814,49 @@ button, input, select, textarea {
     margin-top: 0;
   }
 
+  .job-card .btn {
+    width: 100%;
+  }
+
   .recruit-other-box {
     text-align: left;
-    padding: 28px 20px;
+    padding: 24px 20px;
   }
 
   .recruit-other-desc {
-    margin: 0 0 24px;
+    margin: 0 0 20px;
   }
 
+  .recruit-other-box .btn {
+    width: 100%;
+  }
+
+  /* 最新情報リスト（スマホ最適化） */
   .news-item-link {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 16px 28px 16px 0;
+    position: relative;
+  }
+
+  .news-title {
+    flex-basis: 100%;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-ideograph;
+    line-break: strict;
+    text-wrap: pretty;
+  }
+
+  .news-arrow {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
   }
 
   .pc-only {
@@ -2571,67 +2865,111 @@ button, input, select, textarea {
 
   .article-card,
   .legal-section {
-    padding: 24px 20px;
+    padding: 22px 18px;
   }
 
+  .article-title,
+  .legal-heading {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  /* フォーム・お問い合わせ（スマホ最適化） */
   .form-card {
-    padding: 28px 20px;
+    padding: 24px 18px;
   }
 
   .contact-step-flow {
-    padding: 24px 20px;
+    padding: 24px 18px;
+  }
+
+  .contact-info-item {
+    align-items: flex-start;
+  }
+
+  .contact-info-item svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .client-logos-wrap {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px !important;
+  }
+
+  .client-logos-wrap > div {
+    width: 100% !important;
   }
 
   .company-table th,
   .company-table td {
     display: block;
     width: 100%;
-    padding: 14px 20px;
+    padding: 12px 18px;
   }
 
   .company-table th {
-    padding-bottom: 6px;
+    padding-bottom: 4px;
     border-bottom: none;
+    font-size: 0.875rem;
   }
 
   .company-table td {
     padding-top: 0;
   }
 
+  /* フッター（スマホ最適化） */
+  .footer {
+    padding-top: 56px;
+    padding-bottom: 32px;
+  }
+
   .footer-top {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+
+  .footer-brand-desc {
+    max-width: 100%;
   }
 
   .footer-bottom {
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     text-align: left;
     align-items: flex-start;
+    padding-top: 24px;
   }
 
   .footer-legal-links {
     justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 12px 18px;
   }
 }
 
 @media (max-width: 480px) {
   .hero-title {
-    font-size: 1.75rem;
-  }
-
-  .hero-cta {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-cta .btn {
-    width: 100%;
+    font-size: 1.625rem;
   }
 
   .metrics-grid {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .metric-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 18px 12px;
+  }
+
+  .metric-item:nth-last-child(-n+2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .metric-item:last-child {
+    border-bottom: none;
   }
 }
