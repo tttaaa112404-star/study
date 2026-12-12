@@ -2439,7 +2439,7 @@ button, input, select, textarea {
     text-align: left;
   }
 
-  /* スマホ表示：全本文・説明文の左揃い・右端文字数揃え・孤立文字防止 */
+  /* スマホ表示：全本文・説明文の左揃い（自然な文字間・右端幅統一・孤立文字防止） */
   .text-prose,
   .hero-desc,
   .section-lead,
@@ -2467,15 +2467,17 @@ button, input, select, textarea {
   .article-body,
   .legal-text,
   .about-team-sub {
-    text-align: justify !important;
+    text-align: left !important;
     text-align-last: left !important;
-    text-justify: inter-ideograph;
+    text-justify: auto;
     line-break: strict;
     text-wrap: pretty;
     word-break: normal;
     overflow-wrap: break-word;
-    font-feature-settings: "palt" 0;
-    letter-spacing: 0.01em;
+    font-feature-settings: normal;
+    font-kerning: normal;
+    letter-spacing: 0.02em;
+    word-spacing: normal;
     font-size: 0.9375rem;
     line-height: 1.8;
   }
@@ -2845,11 +2847,14 @@ button, input, select, textarea {
     flex-basis: 100%;
     font-size: 0.9375rem;
     line-height: 1.6;
-    text-align: justify;
-    text-align-last: left;
-    text-justify: inter-ideograph;
+    text-align: left;
+    text-justify: auto;
     line-break: strict;
     text-wrap: pretty;
+    font-feature-settings: normal;
+    font-kerning: normal;
+    letter-spacing: 0.02em;
+    word-spacing: normal;
   }
 
   .news-arrow {
