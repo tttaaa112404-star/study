@@ -2,6 +2,7 @@
  * 株式会社SoraGrid コーポレートサイト - メインJavaScript
  * ==========================================================================
  * このファイルでは以下の機能を実装しています：
+ * 0. サイトオープン時・リロード時のトップページ（index.html）遷移および先頭表示
  * 1. ヘッダースクロール制御（固定ヘッダーへの影追加）
  * 2. ハンバーガーメニュー（SP用ナビゲーション開閉）
  * 3. アクティブナビリンク管理
@@ -10,6 +11,41 @@
  * 6. スクロールアニメーション（FadeIn）
  * ==========================================================================
  */
+
+/* ------------------------------------------------------------------
+ * 0. サイトオープン時・リロード時は必ずトップページ（index.html）の先頭から表示
+ * ------------------------------------------------------------------ */
+(() => {
+  const ENTRY_FLAG = 'soragrid_site_entered';
+  const fileName = window.location.pathname.split('/').pop() || 'index.html';
+  const isHomePage = fileName === '' || fileName === 'index.html';
+
+  const navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+  const navType = navEntries.length > 0 ? navEntries[0].type : '';
+  const isReload = navType === 'reload' || (performance.navigation && performance.navigation.type === 1);
+  const isInitialOpen = window.name !== ENTRY_FLAG;
+
+  if (!isHomePage && (isReload || isInitialOpen)) {
+    window.location.replace('index.html');
+    return;
+  }
+
+  if (isHomePage) {
+    window.name = ENTRY_FLAG;
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (isReload || isInitialOpen) {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      window.addEventListener('load', () => {
+        window.scrollTo(0, 0);
+      });
+    }
+  }
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
 

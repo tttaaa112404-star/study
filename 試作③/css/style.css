@@ -2439,7 +2439,7 @@ button, input, select, textarea {
     text-align: left;
   }
 
-  /* スマホ表示：全本文・説明文の左揃い（自然な文字間・右端幅統一・孤立文字防止） */
+  /* スマホ表示：全本文・説明文の左揃い（自然な文字間を維持しつつ右端文字数幅を揃える） */
   .text-prose,
   .hero-desc,
   .section-lead,
@@ -2470,9 +2470,9 @@ button, input, select, textarea {
     text-align: left !important;
     text-align-last: left !important;
     text-justify: auto;
-    line-break: strict;
-    text-wrap: pretty;
-    word-break: normal;
+    line-break: normal;
+    text-wrap: wrap !important;
+    word-break: break-all;
     overflow-wrap: break-word;
     font-feature-settings: normal;
     font-kerning: normal;
@@ -2849,8 +2849,9 @@ button, input, select, textarea {
     line-height: 1.6;
     text-align: left;
     text-justify: auto;
-    line-break: strict;
-    text-wrap: pretty;
+    line-break: normal;
+    text-wrap: wrap !important;
+    word-break: break-all;
     font-feature-settings: normal;
     font-kerning: normal;
     letter-spacing: 0.02em;
