@@ -2190,9 +2190,13 @@ button, input, select, textarea {
   line-height: 1.7;
 }
 
-/* PC表示時のみの改行・中央揃え制御 */
+/* PC表示時・スマホ表示時のみの改行・中央揃え制御 */
 .pc-only {
   display: inline;
+}
+
+.sp-only {
+  display: none;
 }
 
 @media (min-width: 769px) {
@@ -2867,6 +2871,10 @@ button, input, select, textarea {
 
   .pc-only {
     display: none;
+  }
+
+  .sp-only {
+    display: inline;
   }
 
   .article-card,
