@@ -56,7 +56,9 @@
 }
 
 /* リセット＆基本設定 */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -82,7 +84,10 @@ body {
 }
 
 /* 日本語タイポグラフィ：左揃い・両端揃え（右端文字数揃え）・孤立文字防止 */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   word-break: auto-phrase;
   text-wrap: balance;
   line-break: strict;
@@ -133,11 +138,15 @@ a {
   transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -359,9 +368,11 @@ button, input, select, textarea {
 .nav-toggle.is-open .nav-toggle-bar:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
+
 .nav-toggle.is-open .nav-toggle-bar:nth-child(2) {
   opacity: 0;
 }
+
 .nav-toggle.is-open .nav-toggle-bar:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
@@ -494,8 +505,13 @@ button, input, select, textarea {
 }
 
 @keyframes floatOrb {
-  0% { transform: translateY(0) scale(1); }
-  100% { transform: translateY(-30px) scale(1.08); }
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  100% {
+    transform: translateY(-30px) scale(1.08);
+  }
 }
 
 .hero-grid {
@@ -547,8 +563,15 @@ button, input, select, textarea {
 }
 
 @keyframes pulseDot {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(2.2); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
 }
 
 .hero-title {
@@ -630,9 +653,17 @@ button, input, select, textarea {
   background-color: #CBD5E1;
 }
 
-.window-dot:nth-child(1) { background-color: #FDA4AF; }
-.window-dot:nth-child(2) { background-color: #FDE047; }
-.window-dot:nth-child(3) { background-color: #86EFAC; }
+.window-dot:nth-child(1) {
+  background-color: #FDA4AF;
+}
+
+.window-dot:nth-child(2) {
+  background-color: #FDE047;
+}
+
+.window-dot:nth-child(3) {
+  background-color: #86EFAC;
+}
 
 .hero-card-img {
   width: 100%;
@@ -1304,7 +1335,7 @@ button, input, select, textarea {
   direction: rtl;
 }
 
-.service-detail-grid.reverse > * {
+.service-detail-grid.reverse>* {
   direction: ltr;
 }
 
@@ -2254,7 +2285,7 @@ button, input, select, textarea {
   text-wrap: pretty;
 }
 
-.article-body p + p {
+.article-body p+p {
   margin-top: 14px;
 }
 
@@ -2912,7 +2943,7 @@ button, input, select, textarea {
     gap: 12px !important;
   }
 
-  .client-logos-wrap > div {
+  .client-logos-wrap>div {
     width: 100% !important;
   }
 
