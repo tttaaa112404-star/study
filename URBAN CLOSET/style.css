@@ -68,6 +68,15 @@ body {
   max-width: 100%;
   overflow-x: hidden;
   overscroll-behavior-x: none;
+  position: relative;
+  touch-action: pan-y;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
 }
 
 img {
@@ -149,11 +158,13 @@ select {
 }
 
 .section-title-large {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.5rem, 4vw, 3rem);
   font-weight: 200;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.15;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .view-more-link {
@@ -574,6 +585,8 @@ select {
 
 .cart-drawer-item-info {
   flex-grow: 1;
+  min-width: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -634,6 +647,8 @@ select {
   top: 0;
   left: 0;
   width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   z-index: 1400;
@@ -642,6 +657,7 @@ select {
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: transform var(--duration-normal) var(--ease-out-expo), opacity var(--duration-normal) var(--ease-out-expo), visibility var(--duration-normal) var(--ease-out-expo);
 }
 
@@ -649,6 +665,7 @@ select {
   transform: translateY(0);
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
 .search-modal-inner {
@@ -1004,6 +1021,9 @@ select {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .product-item-brand {
@@ -1043,6 +1063,7 @@ select {
   display: flex;
   gap: 2rem;
   overflow-x: auto;
+  touch-action: pan-x pan-y;
 }
 
 .filter-tab-btn {
@@ -1278,6 +1299,7 @@ select {
 /* Minimal Size Guide Table */
 .size-guide-minimal-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.82rem;
   letter-spacing: 0.06em;
@@ -1827,8 +1849,14 @@ select {
 }
 
 @media (max-width: 768px) {
+  input, textarea, select {
+    font-size: 16px;
+  }
+
   .site-container {
     padding: 0 clamp(0.85rem, 4vw, 1.25rem);
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   /* Header: keep PC-like layout ([=] MENU | URBAN CLOSET | [Search] [Cart]) with balanced spacing */
@@ -2069,7 +2097,9 @@ select {
 
   .detail-info-column {
     width: 100%;
+    max-width: 100%;
     min-width: 0;
+    overflow: hidden;
   }
 
   .size-options-row,
@@ -2081,6 +2111,7 @@ select {
     flex-direction: row;
     width: 100%;
     overflow-x: auto;
+    touch-action: pan-x pan-y;
   }
 
   .thumbnail-box {
