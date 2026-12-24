@@ -216,7 +216,35 @@ let currentLightboxIndex = 0;
 // ==========================================
 // 2. Initialization & DOMContentLoaded
 // ==========================================
+// Always start from the very top of the Home page on site open / reload
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+if (window.location.hash) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+window.scrollTo(0, 0);
+
+window.addEventListener('beforeunload', () => {
+  window.scrollTo(0, 0);
+});
+
+window.addEventListener('load', () => {
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+});
+
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) {
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    showPageView('home');
+  }
+  window.scrollTo(0, 0);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  window.scrollTo(0, 0);
   initRouter();
   initHeaderScroll();
   initFullscreenNav();
@@ -235,12 +263,18 @@ document.addEventListener('DOMContentLoaded', () => {
 // 3. SPA Router & Smooth Page Switcher
 // ==========================================
 function navigateTo(hash) {
+  if (window.location.hash === hash || (hash === '#home' && !window.location.hash)) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeFullscreenNav();
+    closeSearchOverlay();
+    return;
+  }
   window.location.hash = hash;
 }
 
 function initRouter() {
-  window.addEventListener('hashchange', handleRoute);
-  handleRoute(); // Initial run
+  window.addEventListener('hashchange', () => handleRoute(false));
+  handleRoute(true); // Initial run
 
   // Intercept all internal [data-nav] links
   document.addEventListener('click', (e) => {
@@ -253,12 +287,16 @@ function initRouter() {
   });
 }
 
-function handleRoute() {
+function handleRoute(isInitial = false) {
   const fullHash = window.location.hash || '#';
   const cleanHash = fullHash.replace('#', '') || 'home';
 
-  // Smooth scroll to top on page transition
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Jump immediately to top on initial load, smooth scroll on navigation
+  if (isInitial) {
+    window.scrollTo(0, 0);
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   // Close overlays if open
   closeFullscreenNav();
