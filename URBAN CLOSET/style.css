@@ -51,9 +51,10 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  overflow-x: clip;
+  width: 100%;
   max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -63,9 +64,10 @@ body {
   background-color: var(--color-white);
   line-height: 1.8;
   letter-spacing: 0.04em;
-  overflow-x: hidden;
-  overflow-x: clip;
+  width: 100%;
   max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
 }
 
 img {
@@ -223,12 +225,14 @@ select {
   top: 0;
   left: 0;
   width: 100%;
+  max-width: 100%;
   height: var(--header-height-desktop);
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   z-index: 1000;
   border-bottom: 1px solid var(--color-border-subtle);
+  overflow: hidden;
   transition: background-color var(--duration-normal) var(--ease-out-expo), box-shadow var(--duration-normal) var(--ease-out-expo);
 }
 
@@ -481,12 +485,16 @@ select {
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform var(--duration-normal) var(--ease-out-expo);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--duration-normal) var(--ease-out-expo), visibility var(--duration-normal) var(--ease-out-expo);
   box-shadow: -15px 0 50px rgba(0, 0, 0, 0.08);
 }
 
 .cart-drawer-panel.is-open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .cart-drawer-header {
@@ -725,7 +733,9 @@ select {
 .site-content-wrapper {
   padding-top: var(--header-height-desktop);
   min-height: 80vh;
-  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .page-view {
@@ -952,6 +962,7 @@ select {
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  min-width: 0;
 }
 
 .product-item-media {
@@ -1700,6 +1711,8 @@ select {
   border-top: 1px solid var(--color-border-subtle);
   padding: 6rem 0 3.5rem;
   margin-top: 8rem;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 .footer-top-columns {
@@ -1765,17 +1778,23 @@ select {
   }
 
   .products-uniform-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.5rem 1.5rem;
   }
 
   .products-uniform-grid.home-four-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .concept-teaser-grid {
     flex-direction: column;
     gap: 3rem;
+  }
+
+  .concept-teaser-visual,
+  .concept-teaser-text {
+    width: 100%;
+    min-width: 0;
   }
 
   .detail-main-layout {
@@ -1892,8 +1911,17 @@ select {
     gap: 1.25rem;
   }
 
+  .products-uniform-grid,
+  .products-uniform-grid.home-four-grid {
+    gap: 2rem 1rem;
+  }
+
   .lookbook-preview-row {
     flex-direction: column;
+  }
+
+  .lookbook-preview-col {
+    width: 100%;
   }
 
   .lookbook-uniform-grid {
@@ -1920,39 +1948,49 @@ select {
     width: 100%;
   }
 
-  /* Fullscreen Nav Menu (Mobile) */
+  /* Fullscreen Nav Menu (Mobile: each item cleanly on 1 single line) */
   .fullscreen-nav-overlay {
-    padding: 1.5rem 1.25rem 2rem;
+    padding: 1.5rem clamp(1rem, 4vw, 1.5rem) 2rem;
     gap: 2rem;
   }
 
   .fullscreen-nav-header .brand-logo-text {
-    font-size: clamp(0.85rem, 3.8vw, 1.05rem);
-    letter-spacing: clamp(0.1em, 0.35vw, 0.18em);
+    font-size: clamp(0.85rem, 3.6vw, 1.05rem);
+    letter-spacing: clamp(0.1em, 0.3vw, 0.16em);
   }
 
   .overlay-close-btn {
-    font-size: 0.75rem;
+    font-size: clamp(0.72rem, 2.8vw, 0.8rem);
     letter-spacing: 0.14em;
     gap: 0.35rem;
   }
 
   .fullscreen-nav-links {
-    gap: 1.35rem;
+    width: 100%;
+    max-width: 100%;
+    gap: 1.5rem;
   }
 
   .fullscreen-nav-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.2rem;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
   }
 
   .fullscreen-nav-anchor {
-    font-size: clamp(1.6rem, 6.8vw, 2.25rem);
+    font-size: clamp(1.15rem, 5vw, 1.55rem);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .fullscreen-nav-sub {
-    font-size: 0.78rem;
+    font-size: clamp(0.68rem, 2.8vw, 0.8rem);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    text-align: right;
   }
 
   .fullscreen-nav-footer {
@@ -1960,7 +1998,12 @@ select {
     align-items: flex-start;
     gap: 0.5rem;
     padding-top: 1.25rem;
-    font-size: 0.75rem;
+    font-size: clamp(0.68rem, 2.8vw, 0.78rem);
+    letter-spacing: 0.06em;
+  }
+
+  .fullscreen-nav-footer p {
+    white-space: nowrap;
   }
 
   .search-modal-overlay {
