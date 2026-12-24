@@ -49,6 +49,9 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -59,6 +62,8 @@ body {
   line-height: 1.8;
   letter-spacing: 0.04em;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 img {
@@ -229,30 +234,34 @@ input, textarea, select {
 
 .header-inner {
   height: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  gap: 1rem;
 }
 
 .header-left-zone {
   display: flex;
   align-items: center;
-  width: 250px;
+  justify-self: start;
+  min-width: 0;
 }
 
 .header-center-zone {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-grow: 1;
+  justify-self: center;
+  min-width: 0;
 }
 
 .header-right-zone {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  justify-self: end;
   gap: 1.5rem;
-  width: 250px;
+  min-width: 0;
 }
 
 /* Brand Logo (Easily replaceable) */
@@ -703,6 +712,7 @@ input, textarea, select {
 .site-content-wrapper {
   padding-top: var(--header-height-desktop);
   min-height: 80vh;
+  overflow-x: clip;
 }
 
 .page-view {
@@ -762,7 +772,7 @@ input, textarea, select {
 }
 
 .hero-main-typography {
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-size: clamp(1.75rem, 7.2vw, 5.5rem);
   font-weight: 200;
   letter-spacing: 0.08em;
   line-height: 1.05;
@@ -866,6 +876,7 @@ input, textarea, select {
 
 .newsletter-input-field {
   flex-grow: 1;
+  min-width: 0;
   padding: 1.1rem 1.5rem;
   border: 1px solid var(--color-black);
   border-right: none;
@@ -1775,16 +1786,90 @@ input, textarea, select {
 
 @media (max-width: 768px) {
   .site-container {
-    padding: 0 1.5rem;
+    padding: 0 clamp(0.75rem, 3.5vw, 1.25rem);
   }
 
-  .header-left-zone,
-  .header-right-zone {
-    width: auto;
+  /* Header: keep PC-like layout ([=] MENU | URBAN CLOSET | [Search] [Cart]) with balanced spacing */
+  .header-inner {
+    gap: 0.4rem;
+  }
+
+  .menu-trigger-btn {
+    gap: clamp(0.35rem, 1.4vw, 0.6rem);
+    font-size: clamp(0.58rem, 2.2vw, 0.72rem);
+    letter-spacing: 0.12em;
+    padding: 0.4rem 0;
+    white-space: nowrap;
+  }
+
+  .hamburger-bars {
+    width: clamp(16px, 4.5vw, 20px);
+    height: 9px;
+    flex-shrink: 0;
   }
 
   .menu-trigger-text {
-    display: none;
+    display: inline;
+  }
+
+  .brand-logo-text {
+    font-size: clamp(0.82rem, 3.5vw, 1.1rem);
+    letter-spacing: clamp(0.08em, 0.35vw, 0.18em);
+  }
+
+  .header-right-zone {
+    gap: clamp(0.15rem, 1.2vw, 0.5rem);
+  }
+
+  .header-action-btn {
+    width: clamp(28px, 8vw, 36px);
+    height: clamp(28px, 8vw, 36px);
+  }
+
+  .header-action-btn svg {
+    width: clamp(17px, 4.6vw, 20px);
+    height: clamp(17px, 4.6vw, 20px);
+  }
+
+  .cart-indicator-badge {
+    top: 1px;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    font-size: 0.6rem;
+  }
+
+  .section-heading-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-heading-wrap.center-align {
+    align-items: center;
+  }
+
+  .hero-overlay-content {
+    padding: 0 1.25rem;
+    width: 100%;
+  }
+
+  .hero-tagline-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+  }
+
+  .products-control-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .category-filter-tabs {
+    width: 100%;
+    max-width: 100%;
+    gap: 1.25rem;
   }
 
   .lookbook-preview-row {
@@ -1793,6 +1878,40 @@ input, textarea, select {
 
   .lookbook-uniform-grid {
     grid-template-columns: 1fr;
+  }
+
+  .newsletter-banner-box {
+    padding: 4rem 1.25rem;
+    margin: 4rem 0;
+  }
+
+  .newsletter-input-group {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .newsletter-input-field {
+    border-right: 1px solid var(--color-black);
+    width: 100%;
+  }
+
+  .newsletter-submit-btn {
+    padding: 1rem 1.5rem;
+    width: 100%;
+  }
+
+  .fullscreen-nav-overlay {
+    padding: 2rem 1.5rem;
+  }
+
+  .fullscreen-nav-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .search-modal-overlay {
+    padding: 2rem 1.25rem 3rem;
   }
 
   .footer-col-links-wrap {
@@ -1808,6 +1927,17 @@ input, textarea, select {
 
   .detail-gallery-column {
     flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .detail-info-column {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .size-options-row,
+  .color-swatches-row {
+    flex-wrap: wrap;
   }
 
   .detail-thumbnail-strip {
